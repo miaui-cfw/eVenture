@@ -1,0 +1,31 @@
+{
+  "format_version": 1,
+  "generator": "cyoa_creator 1.0",
+  "requires": [
+    "events"
+  ],
+  "title": "Ejemplo eVenture",
+  "author": "eVenture",
+  "language": "es",
+  "start_node": "1",
+  "nodes": {
+    "1": {
+      "text": "Te adentras en el bosque oscuro mientras la niebla cubre el sendero. A tu izquierda ves la entrada de una cueva; a tu derecha, un puente colgante.",
+      "choices": [
+        {
+          "label": "Entrar en la cueva",
+          "target": "14"
+        },
+        {
+          "label": "Cruzar el puente colgante",
+          "target": "27"
+        }
+      ]
+    },
+    "14": {
+      "text": "Un dragón rojo despierta sobre su tesoro y te envuelve en llamas. Tu aventura termina aquí.",
+      "choices": [],
+      "event": "death"
+    }
+  }
+}

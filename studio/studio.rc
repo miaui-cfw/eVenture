@@ -1,0 +1,3 @@
+/* eVenture Studio resources (Windows): the manifest. */
+#include <winuser.h>
+CREATE_PROCESS_MANIFEST_RESOURCE_ID RT_MANIFEST "studio.manifest"

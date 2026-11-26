@@ -1,0 +1,15 @@
+# Python virtualenv (~6 GB) and bytecode
+cyoa_env/
+__pycache__/
+*.pyc
+# Raw book scans (~830 MB): pipeline input, not source
+books_raw/
+# Local material, never published: legacy book data, unused picture sources, notes
+local/
+# Marker output and editor backups next to the books
+raw_md/
+*.bak
+*.tmp
+# CMake builds (desktop and web)
+build/
+build-*/

@@ -1,0 +1,170 @@
+{
+  "format_version": 1,
+  "generator": "eventure-studio 1.0",
+  "requires": [
+    "special_pages",
+    "events",
+    "vector_art",
+    "items"
+  ],
+  "title": "The House on Hollow Lane",
+  "author": "eVenture",
+  "language": "en",
+  "start_node": "intro",
+  "nodes": {
+    "intro": {
+      "type": "special",
+      "title": "Introduction",
+      "text": "Everyone in the village knows the house at the end of Hollow Lane. Nobody has lived there for forty years, yet on some nights a small light moves behind the attic window.\n\nTonight you made a bet with your friends: you will go in, find the old silver bell that hangs in the attic and ring it from the window, so that the whole village hears it.\n\nYour friends are waiting at the bottom of the lane. It is almost midnight.",
+      "choices": [
+        {
+          "label": "Begin",
+          "target": "1"
+        }
+      ]
+    },
+    "1": {
+      "text": "The gate screams on its rusty hinges as you push it open. The house leans over you, dark and silent, its windows like empty eyes.\n\nThe front door stands ajar. A narrow path also runs round the side of the house, into the garden.\n\nWhat will you do?",
+      "art": {
+        "w": 272,
+        "h": 204,
+        "cmd": "C1 T1 P0,150,272,150,272,204,0,204 C0 T0 P118,150,133,150,170,204,92,204 C1 M118,150 L92,203 M133,150 L170,203 C1 R70,90,100,61 M60,92 L120,45 L180,92 L60,92 T2 F120,70 T0 R108,115,24,36 C3 F120,130 C1 R82,102,18,16 R140,102,18,16 M90,102 L90,117 M148,102 L148,117 C2 E222,40,16,16 F222,40"
+      },
+      "caption": "The house at the end of Hollow Lane",
+      "choices": [
+        {
+          "label": "Go in by the front door",
+          "target": "2"
+        },
+        {
+          "label": "Walk round to the garden",
+          "target": "3"
+        }
+      ]
+    },
+    "2": {
+      "text": "You step into a hall thick with dust. A great staircase climbs into the darkness, and from a portrait above the fireplace a pale girl watches you, a key hanging from her neck.\n\nBeside the stairs, a small door leads down to the cellar.",
+      "choices": [
+        {
+          "label": "Climb the stairs",
+          "target": "5"
+        },
+        {
+          "label": "Go down to the cellar with your lantern",
+          "target": "4",
+          "needs": "lantern"
+        },
+        {
+          "label": "Go down to the cellar in the dark",
+          "target": "7",
+          "needs": "!lantern"
+        }
+      ]
+    },
+    "3": {
+      "text": "The garden is a tangle of brambles. In an old shed you find a lantern with a little oil left in it, and you light it with trembling fingers.\n\nIn the middle of the garden there is a stone well. From deep inside it, someone is whispering your name.",
+      "choices": [
+        {
+          "label": "Look into the well",
+          "target": "6"
+        },
+        {
+          "label": "Go in by the back door",
+          "target": "2"
+        }
+      ],
+      "event": "give",
+      "item": "lantern"
+    },
+    "4": {
+      "text": "In the light of your lantern the cellar is full of broken toys. A little girl in an old-fashioned dress sits on a box, the girl from the portrait. She does not look at you. She only points at a rag doll at your feet.\n\nInside the doll you find a small iron key. When you look up again, the girl has gone.",
+      "choices": [
+        {
+          "label": "Climb back up to the hall",
+          "target": "2"
+        }
+      ],
+      "event": "give",
+      "item": "attic key"
+    },
+    "5": {
+      "text": "The stairs groan under every step. On the landing, a ladder leads up to a hatch in the ceiling, closed with a heavy padlock. A bedroom door stands open at the end of the corridor.",
+      "choices": [
+        {
+          "label": "Open the padlock with the iron key",
+          "target": "8",
+          "needs": "attic key"
+        },
+        {
+          "label": "Go into the bedroom",
+          "target": "9"
+        },
+        {
+          "label": "Go back down to the hall",
+          "target": "2"
+        }
+      ]
+    },
+    "6": {
+      "text": "You lean over the edge. The whispering stops. Two cold hands rise out of the dark water, take you gently by the wrists and pull.\n\nThe village never hears the bell.",
+      "event": "death",
+      "choices": []
+    },
+    "7": {
+      "text": "You feel your way down the steps in total darkness. One step is missing. You fall, and the cellar door slams shut above you.\n\nSomewhere in the dark, a little girl starts to giggle.",
+      "event": "death",
+      "choices": []
+    },
+    "8": {
+      "text": "The padlock falls open and you climb into the attic. Moonlight shines on a silver bell hanging from a beam. You carry it to the window and ring it with all your strength.\n\nDown in the lane your friends cheer. And behind you, very softly, a child's voice says: \"Thank you. Now I can rest.\"",
+      "event": "victory",
+      "choices": []
+    },
+    "9": {
+      "text": "The bedroom is exactly as it was forty years ago. On the pillow lies a diary with a faded ribbon. You put it in your pocket to read later. Now you can open it at any time from the contents (B).",
+      "choices": [
+        {
+          "label": "Back to the landing",
+          "target": "5"
+        }
+      ]
+    },
+    "diary": {
+      "type": "special",
+      "title": "Margaret's Diary",
+      "unlocked_by": [
+        "9"
+      ],
+      "text": "12th October. Papa says the attic bell is only for the ships, and that I must never ring it. But Tom took my iron key and hid it in my doll, and the doll is in the cellar, and the cellar is so dark.\n\nIf somebody ever finds my key, please ring the bell for me. Then everyone will know I am still here.",
+      "choices": []
+    },
+    "victory": {
+      "text": "The silver bell rings out over Hollow Lane.",
+      "choices": [],
+      "art": {
+        "w": 240,
+        "h": 160,
+        "cmd": "C1 R20,12,200,10 T2 F120,17 C1 M120,22 L120,34 T1 P108,34,132,34,138,44,142,70,146,92,156,104,84,104,94,92,98,70,102,44 C1 M108,34 L132,34 L138,44 L142,70 L146,92 L156,104 L84,104 L94,92 L98,70 L102,44 L108,34 M78,104 L162,104 T0 E120,113,6,6 F120,113 C2 M66,60 L58,72 L66,84 M54,52 L44,72 L54,92 M174,60 L182,72 L174,84 M186,52 L196,72 L186,92 D30,44 D212,40 D36,132 D204,128 D60,140 D184,144"
+      },
+      "type": "event",
+      "points": 200,
+      "sound": [
+        [
+          1047,
+          0,
+          180
+        ],
+        [
+          784,
+          0,
+          180
+        ],
+        [
+          1047,
+          523,
+          900
+        ]
+      ]
+    }
+  }
+}

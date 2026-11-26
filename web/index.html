@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>eVenture Reader</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="bar">
+  <span class="brand">eVenture</span>
+  <button id="open" data-i18n="Open Book…"></button>
+  <select id="examples" aria-label="Examples"></select>
+  <span class="sep"></span>
+  <label><span data-i18n="Theme"></span> <select id="theme"></select></label>
+  <label><span data-i18n="Font"></span> <select id="font"></select></label>
+  <label><span data-i18n="Text Size"></span> <select id="size"></select></label>
+  <label><span data-i18n="Line Spacing"></span> <select id="spacing"></select></label>
+  <label><span data-i18n="Pictures Paper"></span> <select id="paper"></select></label>
+  <label><span data-i18n="Language"></span> <select id="lang"></select></label>
+  <span class="sep"></span>
+  <button id="contents" data-i18n="Contents" disabled></button>
+  <button id="restart" data-i18n="Restart Adventure" disabled></button>
+  <button id="fullscreen" data-i18n="Full Screen"></button>
+  <span class="sep"></span>
+  <a id="studio" href="studio/" data-i18n="Write a book in eVenture Studio"></a>
+</header>
+
+<main id="stage">
+  <div id="screen">
+    <canvas id="canvas" width="640" height="480" tabindex="0"></canvas>
+    <div id="welcome" class="overlay">
+      <div class="box">
+        <h1>eVenture</h1>
+        <p data-i18n="Gamebooks for MiaReader, in your browser."></p>
+        <p data-i18n="Open a .cyoa book, drop one here, or play an example."></p>
+        <p class="small" data-i18n="A book with its pictures in a folder: drop the whole folder, or pick the book and its pictures together."></p>
+      </div>
+    </div>
+    <div id="toc" class="overlay hidden" role="dialog">
+      <div class="title" data-i18n="Contents"></div>
+      <ul id="toc-rows"></ul>
+      <div class="hints"><span class="pill">A</span> <span data-i18n="OPEN"></span>
+        <span class="pill">B</span> <span data-i18n="BACK"></span></div>
+    </div>
+    <div id="message" class="overlay hidden" role="alertdialog">
+      <div class="box"><p id="message-text"></p>
+        <div class="buttons"><button id="message-ok">OK</button><button id="message-cancel" class="hidden"></button></div>
+      </div>
+    </div>
+  </div>
+  <p id="help" data-i18n="Arrows: D-pad · Enter, Space or X: A · Esc or Z: B (contents) · S / A: mark a choice · click a choice to take it"></p>
+</main>
+
+<input id="file" type="file" multiple accept=".cyoa,.json,image/*" hidden>
+<footer><span data-i18n="Text set in"></span> Crimson Pro, Literata, Atkinson Hyperlegible Next
+  (<a href="CrimsonPro-OFL.txt">OFL</a>, <a href="Literata-OFL.txt">OFL</a>, <a href="AtkinsonHyperlegibleNext-OFL.txt">OFL</a>).
+  <span data-i18n="Books stay on your computer: nothing is uploaded."></span></footer>
+<script src="pictures.js"></script>
+<script src="miaweb.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+{
+  "format_version": 1,
+  "generator": "eventure-studio 1.0",
+  "requires": [
+    "special_pages",
+    "events",
+    "vector_art",
+    "items"
+  ],
+  "title": "La casa de Hollow Lane",
+  "author": "eVenture",
+  "language": "es",
+  "start_node": "intro",
+  "nodes": {
+    "intro": {
+      "type": "special",
+      "title": "Introducción",
+      "text": "Todo el pueblo conoce la casa del final de Hollow Lane. Nadie vive en ella desde hace cuarenta años y, sin embargo, algunas noches una lucecita se mueve tras la ventana del desván.\n\nEsta noche has hecho una apuesta con tus amigos: entrarás, buscarás la vieja campana de plata que cuelga en el desván y la harás sonar desde la ventana, para que la oiga todo el pueblo.\n\nTus amigos esperan al pie del camino. Es casi medianoche.",
+      "choices": [
+        {
+          "label": "Empezar",
+          "target": "1"
+        }
+      ]
+    },
+    "1": {
+      "text": "La verja chirría sobre sus goznes oxidados cuando la empujas. La casa se inclina sobre ti, oscura y silenciosa, con las ventanas como ojos vacíos.\n\nLa puerta principal está entreabierta. Un sendero estrecho rodea también la casa hasta el jardín.\n\n¿Qué vas a hacer?",
+      "art": {
+        "w": 272,
+        "h": 204,
+        "cmd": "C1 T1 P0,150,272,150,272,204,0,204 C0 T0 P118,150,133,150,170,204,92,204 C1 M118,150 L92,203 M133,150 L170,203 C1 R70,90,100,61 M60,92 L120,45 L180,92 L60,92 T2 F120,70 T0 R108,115,24,36 C3 F120,130 C1 R82,102,18,16 R140,102,18,16 M90,102 L90,117 M148,102 L148,117 C2 E222,40,16,16 F222,40"
+      },
+      "caption": "La casa del final de Hollow Lane",
+      "choices": [
+        {
+          "label": "Entrar por la puerta principal",
+          "target": "2"
+        },
+        {
+          "label": "Rodear la casa hasta el jardín",
+          "target": "3"
+        }
+      ]
+    },
+    "2": {
+      "text": "Entras en un vestíbulo cubierto de polvo. Una gran escalera sube hacia la oscuridad y, desde un retrato sobre la chimenea, te observa una niña pálida con una llave colgada del cuello.\n\nJunto a la escalera, una puertecita baja al sótano.",
+      "choices": [
+        {
+          "label": "Subir la escalera",
+          "target": "5"
+        },
+        {
+          "label": "Bajar al sótano con la linterna",
+          "target": "4",
+          "needs": "linterna"
+        },
+        {
+          "label": "Bajar al sótano a oscuras",
+          "target": "7",
+          "needs": "!linterna"
+        }
+      ]
+    },
+    "3": {
+      "text": "El jardín es una maraña de zarzas. En un viejo cobertizo encuentras una linterna a la que aún le queda algo de aceite, y la enciendes con dedos temblorosos.\n\nEn medio del jardín hay un pozo de piedra. Desde muy dentro, alguien susurra tu nombre.",
+      "choices": [
+        {
+          "label": "Asomarte al pozo",
+          "target": "6"
+        },
+        {
+          "label": "Entrar por la puerta de atrás",
+          "target": "2"
+        }
+      ],
+      "event": "give",
+      "item": "linterna"
+    },
+    "4": {
+      "text": "A la luz de la linterna, el sótano está lleno de juguetes rotos. Sentada en una caja hay una niña con un vestido antiguo: la niña del retrato. No te mira. Solo señala una muñeca de trapo a tus pies.\n\nDentro de la muñeca encuentras una pequeña llave de hierro. Cuando vuelves a levantar la vista, la niña ya no está.",
+      "choices": [
+        {
+          "label": "Volver a subir al vestíbulo",
+          "target": "2"
+        }
+      ],
+      "event": "give",
+      "item": "llave del desván"
+    },
+    "5": {
+      "text": "La escalera cruje a cada paso. En el rellano, una escalerilla sube hasta una trampilla del techo, cerrada con un pesado candado. Al fondo del pasillo, la puerta de un dormitorio está abierta.",
+      "choices": [
+        {
+          "label": "Abrir el candado con la llave de hierro",
+          "target": "8",
+          "needs": "llave del desván"
+        },
+        {
+          "label": "Entrar en el dormitorio",
+          "target": "9"
+        },
+        {
+          "label": "Volver a bajar al vestíbulo",
+          "target": "2"
+        }
+      ]
+    },
+    "6": {
+      "text": "Te asomas al brocal. El susurro se calla. Dos manos frías salen del agua oscura, te cogen suavemente de las muñecas y tiran.\n\nEl pueblo nunca oye la campana.",
+      "event": "death",
+      "choices": []
+    },
+    "7": {
+      "text": "Bajas a tientas los escalones en la oscuridad más completa. Falta un escalón. Caes, y la puerta del sótano se cierra de golpe sobre ti.\n\nEn algún lugar de la oscuridad, una niña empieza a reírse.",
+      "event": "death",
+      "choices": []
+    },
+    "8": {
+      "text": "El candado se abre y subes al desván. La luz de la luna brilla sobre una campana de plata que cuelga de una viga. La llevas hasta la ventana y la haces sonar con todas tus fuerzas.\n\nAbajo, en el camino, tus amigos lo celebran. Y a tu espalda, muy bajito, una voz de niña dice: «Gracias. Ahora ya puedo descansar».",
+      "event": "victory",
+      "choices": []
+    },
+    "9": {
+      "text": "El dormitorio está exactamente como hace cuarenta años. Sobre la almohada hay un diario con una cinta descolorida. Te lo guardas en el bolsillo para leerlo más tarde. Ahora puedes abrirlo cuando quieras desde el índice (B).",
+      "choices": [
+        {
+          "label": "Volver al rellano",
+          "target": "5"
+        }
+      ]
+    },
+    "diary": {
+      "type": "special",
+      "title": "Diario de Margaret",
+      "unlocked_by": [
+        "9"
+      ],
+      "text": "12 de octubre. Papá dice que la campana del desván es solo para los barcos y que nunca debo tocarla. Pero Tom me quitó la llave de hierro y la escondió en mi muñeca, y la muñeca está en el sótano, y el sótano está tan oscuro.\n\nSi alguien encuentra algún día mi llave, que toque la campana por mí, por favor. Así todos sabrán que sigo aquí.",
+      "choices": []
+    },
+    "victory": {
+      "text": "La campana de plata resuena sobre Hollow Lane.",
+      "choices": [],
+      "art": {
+        "w": 240,
+        "h": 160,
+        "cmd": "C1 R20,12,200,10 T2 F120,17 C1 M120,22 L120,34 T1 P108,34,132,34,138,44,142,70,146,92,156,104,84,104,94,92,98,70,102,44 C1 M108,34 L132,34 L138,44 L142,70 L146,92 L156,104 L84,104 L94,92 L98,70 L102,44 L108,34 M78,104 L162,104 T0 E120,113,6,6 F120,113 C2 M66,60 L58,72 L66,84 M54,52 L44,72 L54,92 M174,60 L182,72 L174,84 M186,52 L196,72 L186,92 D30,44 D212,40 D36,132 D204,128 D60,140 D184,144"
+      },
+      "type": "event",
+      "points": 200,
+      "sound": [
+        [
+          1047,
+          0,
+          180
+        ],
+        [
+          784,
+          0,
+          180
+        ],
+        [
+          1047,
+          523,
+          900
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,148 @@
+# eVenture: builds and tests on every push and pull request.
+#   - linux / windows / macos: eVenture Studio for each desktop (artifacts to download)
+#   - web: the reader page and Studio in WebAssembly, published on GitHub Pages from main
+#   - a v* tag: a GitHub Release with the three desktop packages
+#
+# The submodules come with the checkout: MiaReader (../MiaReader, the repository of that name
+# next to this one; it must be public, or set the secret SUBMODULES_TOKEN to a token that can
+# read it) and cimgui (with Dear ImGui). Pages' source must be "GitHub Actions".
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write   # the release
+  pages: write
+  id-token: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux:
+    runs-on: ubuntu-22.04   # an older glibc: the binary runs on more distributions
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+          token: ${{ secrets.SUBMODULES_TOKEN || github.token }}
+      - name: Dependencies
+        run: sudo apt-get update && sudo apt-get install -y ninja-build libsdl2-dev libsdl2-image-dev libsdl2-ttf-dev libfreetype-dev zlib1g-dev
+      - name: Build (with the tests)
+        run: cmake -B build -G Ninja -DEVENTURE_TESTS=ON && cmake --build build
+      - name: Tests
+        run: tests/run_tests.sh build third_party/MiaReader
+      - name: Package
+        run: |
+          mkdir -p pkg/eventure-studio
+          cp build/eventure-studio pkg/eventure-studio/
+          cp packaging/README-linux.txt pkg/eventure-studio/README.txt
+          cp third_party/MiaReader/fonts/*OFL.txt pkg/eventure-studio/
+          tar -C pkg -czf eventure-studio-linux-x86_64.tar.gz eventure-studio
+      - uses: actions/upload-artifact@v7
+        with:
+          name: eventure-studio-linux
+          path: eventure-studio-linux-x86_64.tar.gz
+
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+          token: ${{ secrets.SUBMODULES_TOKEN || github.token }}
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          install: >-
+            mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-pkgconf mingw-w64-ucrt-x86_64-SDL2 mingw-w64-ucrt-x86_64-SDL2_image
+            mingw-w64-ucrt-x86_64-freetype mingw-w64-ucrt-x86_64-zlib zip
+      - name: Build
+        run: cmake -B build -G Ninja && cmake --build build
+      - name: Package (the program and the DLLs it needs)
+        run: |
+          mkdir -p pkg/eventure-studio
+          cp build/eventure-studio.exe pkg/eventure-studio/
+          ldd build/eventure-studio.exe | awk '/ucrt64/ {print $3}' | xargs -r -I{} cp {} pkg/eventure-studio/
+          cp third_party/MiaReader/fonts/*OFL.txt pkg/eventure-studio/
+          cd pkg && zip -r ../eventure-studio-windows-x86_64.zip eventure-studio
+      - uses: actions/upload-artifact@v7
+        with:
+          name: eventure-studio-windows
+          path: eventure-studio-windows-x86_64.zip
+
+  macos:
+    runs-on: macos-latest   # Apple silicon
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+          token: ${{ secrets.SUBMODULES_TOKEN || github.token }}
+      - name: Dependencies
+        run: brew install ninja pkg-config sdl2 sdl2_image freetype dylibbundler
+      - name: Build
+        run: cmake -B build -G Ninja && cmake --build build
+      - name: Package (an app with the libraries it needs)
+        run: |
+          app="pkg/eVenture Studio.app/Contents"
+          mkdir -p "$app/MacOS" "$app/libs"
+          cp build/eventure-studio "$app/MacOS/"
+          cp packaging/Info.plist "$app/"
+          dylibbundler -od -b -x "$app/MacOS/eventure-studio" -d "$app/libs/" -p @executable_path/../libs/
+          cp third_party/MiaReader/fonts/*OFL.txt pkg/
+          cd pkg && zip -r ../eventure-studio-macos-arm64.zip .
+      - uses: actions/upload-artifact@v7
+        with:
+          name: eventure-studio-macos
+          path: eventure-studio-macos-arm64.zip
+
+  web:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+          token: ${{ secrets.SUBMODULES_TOKEN || github.token }}
+      - uses: mymindstorm/setup-emsdk@v16
+        with:
+          version: 3.1.69
+      - name: Build (reader page + Studio)
+        run: emcmake cmake -B build-web -DCMAKE_BUILD_TYPE=Release && cmake --build build-web
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: build-web/site
+
+  pages:
+    if: github.ref == 'refs/heads/main'
+    needs: web
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [linux, windows, macos]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v3
+        with:
+          files: dist/*
+          generate_release_notes: true

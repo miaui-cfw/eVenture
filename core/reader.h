@@ -1,11 +1,11 @@
 /**
  * @file reader.h
- * @brief The eVenture reader core: MiaReader's gamebook reader (main.c's places, choices,
- *        items, special pages, events, the glide of the choices and the save) over MiaReader's
+ * @brief The eVenture reader core: NekoReader's gamebook reader (main.c's places, choices,
+ *        items, special pages, events, the glide of the choices and the save) over NekoReader's
  *        own loader and renderer, drawing a 640 x 480 screen. One copy of it serves the web
  *        reader page (WebAssembly, app.js calls these by name) and eVenture Studio.
  *
- * Fonts and themes are built into the program (resources.c, made by CMake from MiaReader's
+ * Fonts and themes are built into the program (resources.c, made by CMake from NekoReader's
  * fonts/ and themes/ folders). Pictures are decoded by mw_picture_decode() (picture_web.c or
  * picture_sdl.c).
  */

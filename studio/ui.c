@@ -198,12 +198,12 @@ int reload_book(int keep_place) {
     if (!app.open) return 0;
     mw_language(app.cfg.lang);
     if (!bf_write_temp(&app.file, plat_temp_dir(), app.temp_json, sizeof(app.temp_json))) {
-        message(tr("MiaReader Can't Open the Book"), "Can't write the temp folder");
+        message(tr("NekoReader Can't Open the Book"), "Can't write the temp folder");
         return 0;
     }
     const char *err = keep_place ? mw_reload(app.temp_json) : mw_open(app.temp_json);
     if (err) {
-        message(tr("MiaReader Can't Open the Book"), err);
+        message(tr("NekoReader Can't Open the Book"), err);
         return 0;
     }
     update_title();

@@ -5,11 +5,11 @@
 #   2. the reader core on the shim against the core on the real SDL2 / SDL_ttf: the same
 #      screens, press after press, for each example book and a long button script;
 #   3. studio/jdoc.c reads and writes every example book exactly as Python's json.dumps.
-# Usage: tests/run_tests.sh BUILD_DIR [MIAREADER_DIR]
+# Usage: tests/run_tests.sh BUILD_DIR [NEKOREADER_DIR]
 set -e
 build=$(cd "$1" && pwd)
 here=$(cd "$(dirname "$0")/.." && pwd)
-mr=${2:-$( [ -d "$here/../MiaReader/fonts" ] && echo "$here/../MiaReader" || echo "$here/third_party/MiaReader")}
+mr=${2:-$( [ -d "$here/../NekoReader/fonts" ] && echo "$here/../NekoReader" || echo "$here/third_party/NekoReader")}
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 status=0

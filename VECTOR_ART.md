@@ -6,7 +6,7 @@ pictures. Art Studio makes them from photos and scans, but you can also write th
 This guide teaches every command, with a picture of what each one draws. At the end you
 put them together into a lantern for an item screen.
 
-The pictures here are drawn by MiaReader's own drawing code, in the *Sepia* theme, with a grid
+The pictures here are drawn by NekoReader's own drawing code, in the *Sepia* theme, with a grid
 every 10 pixels and the coordinates along the edges. The small examples use a 100 × 60 canvas
 so you can see each pixel.
 

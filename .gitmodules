@@ -1,6 +1,6 @@
 [submodule "third_party/cimgui"]
 	path = third_party/cimgui
 	url = https://github.com/cimgui/cimgui
-[submodule "third_party/MiaReader"]
-	path = third_party/MiaReader
-	url = ../MiaReader
+[submodule "third_party/NekoReader"]
+	path = third_party/NekoReader
+	url = ../NekoReader

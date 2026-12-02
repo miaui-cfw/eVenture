@@ -2,7 +2,7 @@
  * @file SDL_ttf.h
  * @brief The SDL_ttf 2.24 calls renderer.c makes, on FreeType directly (sdl_shim.c). Glyph
  *        placement, metrics and coverage follow SDL_ttf so pages match the console's.
- *        Synthesised styles are not done: every MiaReader font family ships its four faces.
+ *        Synthesised styles are not done: every NekoReader font family ships its four faces.
  */
 #ifndef WEB_SHIM_SDL_TTF_H
 #define WEB_SHIM_SDL_TTF_H

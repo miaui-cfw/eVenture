@@ -1,12 +1,12 @@
-# eVenture: the reader core (MiaReader's loader + renderer, core/), eVenture Studio (the
+# eVenture: the reader core (NekoReader's loader + renderer, core/), eVenture Studio (the
 # creator, studio/) and the web reader page (web/). One C code base for Linux, Windows,
 # macOS and the browser (Emscripten: emcmake cmake ...).
 #
 #   cmake -B build && cmake --build build                    # desktop: eventure-studio
 #   emcmake cmake -B build-web && cmake --build build-web     # web: build-web/site (Pages)
 #
-# MiaReader's sources come from MIAREADER_DIR, else ../MiaReader (a working copy next to this
-# one), else the third_party/MiaReader submodule (what CI and fresh clones use).
+# NekoReader's sources come from NEKOREADER_DIR, else ../NekoReader (a working copy next to this
+# one), else the third_party/NekoReader submodule (what CI and fresh clones use).
 cmake_minimum_required(VERSION 3.21)
 project(eVenture VERSION 1.0 LANGUAGES C CXX)
 
@@ -50,25 +50,25 @@ endif()
 option(EVENTURE_STUDIO "Build eVenture Studio (needs SDL2 and the cimgui submodule)" ON)
 option(EVENTURE_TESTS "Build the native comparison tests (tests/)" OFF)
 
-# ---- MiaReader ---------------------------------------------------------------
-if(NOT MIAREADER_DIR)
-    if(EXISTS "${CMAKE_SOURCE_DIR}/../MiaReader/src/renderer.c")
-        set(MIAREADER_DIR "${CMAKE_SOURCE_DIR}/../MiaReader")
+# ---- NekoReader ---------------------------------------------------------------
+if(NOT NEKOREADER_DIR)
+    if(EXISTS "${CMAKE_SOURCE_DIR}/../NekoReader/src/renderer.c")
+        set(NEKOREADER_DIR "${CMAKE_SOURCE_DIR}/../NekoReader")
     else()
-        set(MIAREADER_DIR "${CMAKE_SOURCE_DIR}/third_party/MiaReader")
+        set(NEKOREADER_DIR "${CMAKE_SOURCE_DIR}/third_party/NekoReader")
     endif()
 endif()
-if(NOT EXISTS "${MIAREADER_DIR}/src/renderer.c")
-    message(FATAL_ERROR "MiaReader not found in ${MIAREADER_DIR}: git submodule update --init third_party/MiaReader")
+if(NOT EXISTS "${NEKOREADER_DIR}/src/renderer.c")
+    message(FATAL_ERROR "NekoReader not found in ${NEKOREADER_DIR}: git submodule update --init third_party/NekoReader")
 endif()
-message(STATUS "MiaReader: ${MIAREADER_DIR}")
-set(MR "${MIAREADER_DIR}/src")
-set(MIAREADER_SOURCES ${MR}/renderer.c ${MR}/comic.c ${MR}/vecart.c ${MR}/events.c
+message(STATUS "NekoReader: ${NEKOREADER_DIR}")
+set(MR "${NEKOREADER_DIR}/src")
+set(NEKOREADER_SOURCES ${MR}/renderer.c ${MR}/comic.c ${MR}/vecart.c ${MR}/events.c
                       ${MR}/book_loader.c ${MR}/epub.c ${MR}/zip.c ${MR}/json.c)
 
-# ---- built-in files: MiaReader's fonts and themes -------------------------------
-file(GLOB FONT_FILES CONFIGURE_DEPENDS "${MIAREADER_DIR}/fonts/*.ttf" "${MIAREADER_DIR}/fonts/*.otf")
-file(GLOB THEME_FILES CONFIGURE_DEPENDS "${MIAREADER_DIR}/themes/*.json")
+# ---- built-in files: NekoReader's fonts and themes -------------------------------
+file(GLOB FONT_FILES CONFIGURE_DEPENDS "${NEKOREADER_DIR}/fonts/*.ttf" "${NEKOREADER_DIR}/fonts/*.otf")
+file(GLOB THEME_FILES CONFIGURE_DEPENDS "${NEKOREADER_DIR}/themes/*.json")
 list(SORT FONT_FILES)
 list(SORT THEME_FILES)
 set(EMBED_INPUTS "")
@@ -87,7 +87,7 @@ add_custom_command(
     COMMAND ${CMAKE_COMMAND} "-DOUT=${CMAKE_BINARY_DIR}/resources.c" "-DINPUTS=${EMBED_ARG}"
             -P "${CMAKE_SOURCE_DIR}/cmake/embed.cmake"
     DEPENDS ${FONT_FILES} ${THEME_FILES} "${CMAKE_SOURCE_DIR}/cmake/embed.cmake"
-    COMMENT "Building in MiaReader's fonts and themes"
+    COMMENT "Building in NekoReader's fonts and themes"
     VERBATIM)
 
 # ---- dependencies: FreeType, zlib ------------------------------------------------
@@ -108,7 +108,7 @@ endif()
 
 # ---- the reader core (on the SDL shim, the same pages on every platform) ---------
 # An object library: every mw_* function stays in the WebAssembly builds.
-add_library(eventure_core OBJECT core/reader.c core/shim/sdl_shim.c ${MIAREADER_SOURCES}
+add_library(eventure_core OBJECT core/reader.c core/shim/sdl_shim.c ${NEKOREADER_SOURCES}
                                  "${CMAKE_BINARY_DIR}/resources.c")
 target_include_directories(eventure_core PUBLIC core PRIVATE core/shim ${MR})
 if(WIN32)
@@ -132,7 +132,7 @@ if(EMSCRIPTEN)
         -sENVIRONMENT=web -sEXPORTED_FUNCTIONS=_malloc,_free
         -sEXPORTED_RUNTIME_METHODS=FS,ccall,cwrap,UTF8ToString,HEAPU8,HEAP32,HEAPU32)
     file(GLOB EXAMPLES CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/examples/*.cyoa")
-    file(GLOB OFL CONFIGURE_DEPENDS "${MIAREADER_DIR}/fonts/*OFL.txt")
+    file(GLOB OFL CONFIGURE_DEPENDS "${NEKOREADER_DIR}/fonts/*OFL.txt")
     add_custom_command(TARGET miaweb POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_SOURCE_DIR}/web/index.html ${CMAKE_SOURCE_DIR}/web/app.js
                 ${CMAKE_SOURCE_DIR}/web/pictures.js ${CMAKE_SOURCE_DIR}/web/style.css ${OFL} "${SITE}/")
@@ -171,7 +171,7 @@ if(EVENTURE_STUDIO)
     endif()
 
     file(GLOB STUDIO_SOURCES CONFIGURE_DEPENDS studio/*.c)
-    list(APPEND STUDIO_SOURCES ${MR}/sound.c) # MiaReader's synthesizer: the console's sounds
+    list(APPEND STUDIO_SOURCES ${MR}/sound.c) # NekoReader's synthesizer: the console's sounds
     if(EMSCRIPTEN)
         list(APPEND STUDIO_SOURCES core/picture_web.c)
     else()
@@ -211,7 +211,7 @@ if(EVENTURE_TESTS AND NOT EMSCRIPTEN)
     # the reference: the same core on the real SDL2 / SDL_ttf / SDL_image (as the console and the Python creator)
     find_package(PkgConfig REQUIRED)
     pkg_check_modules(SDLREAL REQUIRED IMPORTED_TARGET sdl2 SDL2_ttf SDL2_image)
-    add_executable(play_real tests/play.c core/reader.c ${MIAREADER_SOURCES} "${CMAKE_BINARY_DIR}/resources.c")
+    add_executable(play_real tests/play.c core/reader.c ${NEKOREADER_SOURCES} "${CMAKE_BINARY_DIR}/resources.c")
     target_include_directories(play_real PRIVATE core ${MR})
     target_link_libraries(play_real PRIVATE PkgConfig::SDLREAL ZLIB::ZLIB m)
     add_executable(glyph_real tests/glyph_cmp.c)

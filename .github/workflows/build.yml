@@ -3,7 +3,7 @@
 #   - web: the reader page and Studio in WebAssembly, published on GitHub Pages from main
 #   - a v* tag: a GitHub Release with the three desktop packages
 #
-# The submodules come with the checkout: MiaReader (../MiaReader, the repository of that name
+# The submodules come with the checkout: NekoReader (../NekoReader, the repository of that name
 # next to this one; it must be public, or set the secret SUBMODULES_TOKEN to a token that can
 # read it) and cimgui (with Dear ImGui). Pages' source must be "GitHub Actions".
 name: Build
@@ -37,13 +37,13 @@ jobs:
       - name: Build (with the tests)
         run: cmake -B build -G Ninja -DEVENTURE_TESTS=ON && cmake --build build
       - name: Tests
-        run: tests/run_tests.sh build third_party/MiaReader
+        run: tests/run_tests.sh build third_party/NekoReader
       - name: Package
         run: |
           mkdir -p pkg/eventure-studio
           cp build/eventure-studio pkg/eventure-studio/
           cp packaging/README-linux.txt pkg/eventure-studio/README.txt
-          cp third_party/MiaReader/fonts/*OFL.txt pkg/eventure-studio/
+          cp third_party/NekoReader/fonts/*OFL.txt pkg/eventure-studio/
           tar -C pkg -czf eventure-studio-linux-x86_64.tar.gz eventure-studio
       - uses: actions/upload-artifact@v7
         with:
@@ -74,7 +74,7 @@ jobs:
           mkdir -p pkg/eventure-studio
           cp build/eventure-studio.exe pkg/eventure-studio/
           ldd build/eventure-studio.exe | awk '/ucrt64/ {print $3}' | xargs -r -I{} cp {} pkg/eventure-studio/
-          cp third_party/MiaReader/fonts/*OFL.txt pkg/eventure-studio/
+          cp third_party/NekoReader/fonts/*OFL.txt pkg/eventure-studio/
           cd pkg && zip -r ../eventure-studio-windows-x86_64.zip eventure-studio
       - uses: actions/upload-artifact@v7
         with:
@@ -99,7 +99,7 @@ jobs:
           cp build/eventure-studio "$app/MacOS/"
           cp packaging/Info.plist "$app/"
           dylibbundler -od -b -x "$app/MacOS/eventure-studio" -d "$app/libs/" -p @executable_path/../libs/
-          cp third_party/MiaReader/fonts/*OFL.txt pkg/
+          cp third_party/NekoReader/fonts/*OFL.txt pkg/
           cd pkg && zip -r ../eventure-studio-macos-arm64.zip .
       - uses: actions/upload-artifact@v7
         with:

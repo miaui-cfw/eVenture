@@ -1,6 +1,6 @@
 /**
  * @file app.js
- * @brief The eVenture reader page: loads MiaReader's WebAssembly reader (miaweb.c), feeds it
+ * @brief The eVenture reader page: loads NekoReader's WebAssembly reader (miaweb.c), feeds it
  *        books, settings and buttons, and shows its 640 x 480 screen on the canvas.
  *
  * Everything the reader decides (pages, choices, items, events) happens in miaweb.c; this
@@ -27,7 +27,7 @@ const ES = {
   "Full Screen": "Pantalla completa", "Small": "Pequeño", "Medium": "Mediano", "Large": "Grande",
   "Compact": "Compacto", "Normal": "Normal", "Relaxed": "Amplio",
   "OPEN": "ABRIR", "BACK": "ATRÁS", "Back to the Adventure": "Volver a la aventura", "Cancel": "Cancelar",
-  "Gamebooks for MiaReader, in your browser.": "Librojuegos de MiaReader, en tu navegador.",
+  "Gamebooks for NekoReader, in your browser.": "Librojuegos de NekoReader, en tu navegador.",
   "Open a .cyoa book, drop one here, or play an example.":
     "Abre un libro .cyoa, suéltalo aquí o juega un ejemplo.",
   "A book with its pictures in a folder: drop the whole folder, or pick the book and its pictures together.":
@@ -37,7 +37,7 @@ const ES = {
   "Text set in": "Texto en", "Books stay on your computer: nothing is uploaded.":
     "Los libros se quedan en tu ordenador: no se sube nada.",
   "Play an example…": "Jugar un ejemplo…", "Can't open this book": "No se puede abrir este libro",
-  "This book needs a newer MiaReader\n{0}": "Este libro necesita un MiaReader más nuevo\n{0}",
+  "This book needs a newer NekoReader\n{0}": "Este libro necesita un NekoReader más nuevo\n{0}",
   "No book in these files (.cyoa or .json).": "No hay ningún libro en estos archivos (.cyoa o .json).",
   "You will lose the progress of this adventure.\nYour marks and endings found are kept.":
     "Perderás el progreso de esta aventura.\nTus marcas y finales se conservan.",
@@ -282,8 +282,8 @@ function openBook(name) {
   document.getElementById("welcome").classList.toggle("hidden", opened);
   for (const id of ["contents", "restart"]) document.getElementById(id).disabled = !opened;
   if (!opened) {
-    const newer = "Needs a newer MiaReader: ";
-    showMessage(err.startsWith(newer) ? tr("This book needs a newer MiaReader\n{0}", err.slice(newer.length))
+    const newer = "Needs a newer NekoReader: ";
+    showMessage(err.startsWith(newer) ? tr("This book needs a newer NekoReader\n{0}", err.slice(newer.length))
                                       : `${tr("Can't open this book")}\n${err}`);
     state.bookKey = "";
     return;

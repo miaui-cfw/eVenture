@@ -1,7 +1,7 @@
 /**
  * @file reader.c
  * @brief The eVenture reader core (reader.h): main.c's gamebook reader (the place in a node,
- *        choices, items, special pages, events, the glide of the choices) over MiaReader's own
+ *        choices, items, special pages, events, the glide of the choices) over NekoReader's own
  *        loader and renderer, for the web reader page and eVenture Studio.
  *
  * It mirrors main.c as cyoa_creator.py's Reader does. The page is drawn by rend_draw() /
@@ -56,7 +56,7 @@ extern const int mw_resource_count;
 #define EVENT_FADE_MS 200
 #define ROW_BACK MW_ROW_BACK
 #define MAX_THEMES 32
-#define SAVE_MAX 8192
+#define SAVE_MAX 12288
 
 
 /** UI strings of main.c the reader shows, per language. */
@@ -92,6 +92,11 @@ static struct {
     int       *victory;   /**< Per node: best score of a victory found there, -1 = not found. */
     char       items[CYOA_ITEMS_MAX];
     int        decisions, best;
+    /* NekoBit's bookkeeping in the console's save (main.c "read", "seen", "found"): what the console
+       has told MinUI's companion. Carried through as it is (read starts again with a run), never
+       counted here: there is no NekoBit off the console. */
+    int        read;
+    char       seen[512], found[CYOA_ITEMS_MAX];
     int        path[CYOA_PATH_MAX]; /**< This run's decisions: chapter * CYOA_MAX_CHOICES + choice. */
     int        path_n;
     struct {
@@ -408,7 +413,7 @@ static void adventure_restart(void) {
     event_end();
     app.reveal.active = 0;
     app.ref_from = -1;
-    app.decisions = 0;
+    app.decisions = app.read = 0;
     app.path_n = 0;
     app.items[0] = '\0';
     memset(app.unlocked, 0, (size_t)app.nodes);
@@ -679,8 +684,8 @@ EXPORT const char *mw_open(const char *path) {
         return "Out of memory";
     }
     for (int i = 0; i < app.nodes; i++) app.victory[i] = -1;
-    app.items[0] = '\0';
-    app.decisions = app.best = app.path_n = 0;
+    app.items[0] = app.seen[0] = app.found[0] = '\0';
+    app.decisions = app.best = app.path_n = app.read = 0;
     int start = book_start_chapter(b);
     if (!open_chapter(start, 0)) {
         mw_close();
@@ -855,8 +860,9 @@ static size_t names_text(char *out, size_t n, size_t size, const uint8_t *flags)
 }
 
 /**
- * @brief The adventure as main.c adv_to_text() writes it. While an event screen shows, it is
- *        saved as main.c event_settle() does: the book reopens where A leads.
+ * @brief The adventure as main.c adv_to_text() writes it, signed with the same last "check=" line
+ *        (book_save_check()). While an event screen shows, it is saved as main.c event_settle()
+ *        does: the book reopens where A leads.
  * @return Text (valid until the next call), "" when no book is open.
  */
 EXPORT const char *mw_save(void) {
@@ -864,7 +870,7 @@ EXPORT const char *mw_save(void) {
     size_t n = 0, size = sizeof(app.save);
     s[0] = '\0';
     if (!app.book) return s;
-    int chapter = app.ref_from >= 0 ? app.ref_from : app.chapter, decisions = app.decisions;
+    int chapter = app.ref_from >= 0 ? app.ref_from : app.chapter, decisions = app.decisions, read = app.read;
     long offset = app.ref_from >= 0 ? (long)app.ref_off : (long)top_offset();
     const char *items = app.items;
     uint8_t *unlocked = app.unlocked;
@@ -883,7 +889,7 @@ EXPORT const char *mw_save(void) {
             }
         } else { /* after an ending: a new run */
             chapter = book_story_start(app.book);
-            decisions = path_n = 0;
+            decisions = path_n = read = 0;
             items = "";
             unlocked = NULL;
         }
@@ -913,7 +919,9 @@ EXPORT const char *mw_save(void) {
     for (int i = 0; i < path_n && n < size - 64; i++)
         n += (size_t)snprintf(s + n, size - n, "%s%s/%d", i ? "," : "", book_node_name(app.book, app.path[i] / CYOA_MAX_CHOICES),
                               app.path[i] % CYOA_MAX_CHOICES);
-    snprintf(s + n, size - n, "\nitems=%s\n", items);
+    n += (size_t)snprintf(s + n, size - n, "\nitems=%s\nread=%d\nseen=%s\nfound=%s\n", items, read, app.seen, app.found);
+    if (n + 16 > size) n = size - 16; /* can't happen (bounded fields); never lose the check line */
+    snprintf(s + n, size - n, "check=%08x\n", book_save_check(s, n));
     return s;
 }
 
@@ -928,14 +936,22 @@ static int chapter_named(const char *name, size_t len) {
 
 /**
  * @brief main.c adv_load() + adv_restore(): continue a saved adventure (its text as mw_save() gives it).
- * @return 1 when its node exists and opened; else the book stays at its start.
+ * @return 1 when its node exists and opened; else (also a save whose check line is missing or wrong:
+ *         edited by hand) the book stays at its start.
  */
 EXPORT int mw_restore(const char *text) {
     if (!app.book || !text) return 0;
+    const char *check = NULL; /* main.c adv_read(): a save whose check line doesn't match is no save */
+    for (const char *p = strstr(text, "\ncheck="); p; p = strstr(p + 1, "\ncheck=")) check = p;
+    if (!check || (uint32_t)strtoul(check + 7, NULL, 16) != book_save_check(text, (size_t)(check + 1 - text)))
+        return 0;
     int chapter = -1;
     long offset = 0;
-    char *copy = strdup(text);
+    size_t len = (size_t)(check + 1 - text);
+    char *copy = malloc(len + 1);
     if (!copy) return 0;
+    memcpy(copy, text, len);
+    copy[len] = '\0';
     for (char *line = strtok(copy, "\n"); line; line = strtok(NULL, "\n")) {
         char *eq = strchr(line, '=');
         if (!eq) continue;
@@ -946,6 +962,9 @@ EXPORT int mw_restore(const char *text) {
         else if (!strcmp(line, "decisions")) app.decisions = atoi(v);
         else if (!strcmp(line, "best")) app.best = atoi(v);
         else if (!strcmp(line, "items")) snprintf(app.items, sizeof(app.items), "%s", v);
+        else if (!strcmp(line, "read")) app.read = atoi(v);
+        else if (!strcmp(line, "seen")) snprintf(app.seen, sizeof(app.seen), "%s", v);
+        else if (!strcmp(line, "found")) snprintf(app.found, sizeof(app.found), "%s", v);
         else {
             int kind = !strcmp(line, "unlocked") ? 1 : !strcmp(line, "victories") ? 2 : !strcmp(line, "marks") ? 3
                      : !strcmp(line, "path") ? 4 : 0;

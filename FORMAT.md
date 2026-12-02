@@ -1,7 +1,7 @@
 # The `.cyoa` gamebook format, version 1
 
 This is the format of eVenture gamebooks. **eVenture defines it**: its tools write it (eVenture
-Studio, the converter's `parse_book.py`), and readers such as MiaReader on the console and the
+Studio, the converter's `parse_book.py`), and readers such as NekoReader on the console and the
 eVenture web reader read it. A change to the format starts here, with a new version or a new
 feature tag, and the readers follow.
 
@@ -200,12 +200,12 @@ instead of showing it wrong. Version 1 has:
 | `items` | `item` on a page (its event `give` / `take`), or `needs` on a choice |
 
 A new feature gets a new tag here, in the tools that write it (`studio/book.c` and
-`cyoa_format.py`) and in the readers that support it (MiaReader's `CYOA_FEATURES`). A change that
+`cyoa_format.py`) and in the readers that support it (NekoReader's `CYOA_FEATURES`). A change that
 old readers would get wrong in a way a tag can't catch means a new `format_version`.
 
 ## Saves
 
-A reader keeps each book's adventure in a text file of `key=value` lines (MiaReader:
+A reader keeps each book's adventure in a text file of `key=value` lines (NekoReader:
 `Saves/CYOA/<book>.sav`; the web reader: the browser's storage), by node name:
 
 | Key | Holds |
@@ -216,3 +216,5 @@ A reader keeps each book's adventure in a text file of `key=value` lines (MiaRea
 | `items` | This run's items, by `,` |
 | `best`, `victories`, `endings` | The best score, the victories found (`node:score`) and the book's victory endings |
 | `marks` | The reader's marks on choices (`node/choice/mark`) |
+| `read`, `seen`, `found` | NekoBit's bookkeeping on the console: this run's decisions taken after reading their page, the special pages and the items ever reported to it (by `,`). The web reader and Studio carry them as they are. |
+| `check` | Always last: FNV-1a 32 of a salt and every byte before the line (`book_save_check()` in NekoReader's `book_loader.c`). A save whose check is missing or wrong is ignored, as if the book had never been played. |

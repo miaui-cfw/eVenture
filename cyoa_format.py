@@ -4,9 +4,9 @@
        (parse_book.py; eVenture Studio has the same in studio/book.c): standard library only.
 
 A book carries, before its other keys:
-  "format_version": 1            the format it is written in (MiaReader refuses a newer one)
+  "format_version": 1            the format it is written in (NekoReader refuses a newer one)
   "generator": "parse_book 1.0"  the tool and version that last wrote it
-  "requires": ["items", ...]     the features it uses, as MiaReader's book_loader.c names them
+  "requires": ["items", ...]     the features it uses, as NekoReader's book_loader.c names them
 Books without them are read as version 1 with no requirements.
 """
 
@@ -14,7 +14,7 @@ import re
 
 FORMAT_VERSION = 1
 
-# Feature tags (MiaReader book_loader.c cyoa_features[] must know each one).
+# Feature tags (NekoReader book_loader.c cyoa_features[] must know each one).
 FEATURES: tuple[str, ...] = ("special_pages", "events", "images", "vector_art", "plates", "items")
 
 _PLATE = re.compile(r"<img:[^>\s]+")

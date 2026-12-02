@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
 @file art_convert.py
-@brief Turn a book illustration into an eVenture vector picture ("art", MiaReader vecart.h).
+@brief Turn a book illustration into an eVenture vector picture ("art", NekoReader vecart.h).
 
 A 4:3 crop of the scan (chosen by hand) is reduced to the 272x204 canvas, flattened into
 four tones (paper, 25 % dots, 50 % checker, ink) and traced along exact pixel edges into
 three even-odd polygons, simplified until the command string fits a byte budget. The
-result is drawn with MiaReader's own vecart_draw (libmiaview) to report how close it is.
+result is drawn with NekoReader's own vecart_draw (libmiaview) to report how close it is.
 
 Example:
   art_convert.py "books_raw/es/Retorno a Brookmere.cyoa" --node 13 \\
@@ -44,7 +44,7 @@ _ES: dict[str, str] = {
 tr = tool_i18n.translator(_ES)
 
 SCRIPT_DIR = Path(__file__).resolve().parent
-MIAREADER_DIR = SCRIPT_DIR.parent / "MiaReader"
+NEKOREADER_DIR = SCRIPT_DIR.parent / "NekoReader"
 CANVAS_W, CANVAS_H = 272, 204   # vecart.h VECART_W / VECART_H
 # (tone threshold on 0 = black .. 1 = paper, pattern) from the lightest layer up; ink last
 LAYERS = ((0.72, 2), (0.50, 1), (0.28, 0))
@@ -167,7 +167,7 @@ def encode(mask_layers: list[tuple[np.ndarray, int]], eps: float, min_ring: floa
 
 
 def vecart(lib: ctypes.CDLL, cmd: str) -> np.ndarray:
-    """@brief Draw a command string with MiaReader's vecart_draw. @return Colour indices."""
+    """@brief Draw a command string with NekoReader's vecart_draw. @return Colour indices."""
     out = (ctypes.c_uint8 * (CANVAS_W * CANVAS_H))()
     lib.vecart_draw(cmd.encode(), CANVAS_W, CANVAS_H, out)
     return np.frombuffer(out, dtype=np.uint8).reshape(CANVAS_H, CANVAS_W).copy()
@@ -208,8 +208,8 @@ def main() -> None:
     ap.add_argument("--preview", type=Path, help=tr("Comparison PNG"))
     args = ap.parse_args()
 
-    subprocess.run(["make", "-s", "-C", str(MIAREADER_DIR), "build/libmiaview.so"], check=True)
-    lib = ctypes.CDLL(str(MIAREADER_DIR / "build" / "libmiaview.so"))
+    subprocess.run(["make", "-s", "-C", str(NEKOREADER_DIR), "build/libmiaview.so"], check=True)
+    lib = ctypes.CDLL(str(NEKOREADER_DIR / "build" / "libmiaview.so"))
     lib.vecart_draw.argtypes = [ctypes.c_char_p, ctypes.c_int, ctypes.c_int, ctypes.c_void_p]
 
     crop = crop_43(source_gray(args), *(float(v) for v in args.crop.split(",")))
@@ -231,7 +231,7 @@ def main() -> None:
         preview(crop, target, drawn, args.preview)
     if args.out:
         book = json.loads(args.out.read_text(encoding="utf-8")) if args.out.exists() else load_book(args.book)
-        # a tonal picture (dark ink on paper): MiaReader shows it as a positive on dark themes
+        # a tonal picture (dark ink on paper): NekoReader shows it as a positive on dark themes
         book["nodes"][str(args.node)]["art"] = {"w": CANVAS_W, "h": CANVAS_H, "invert": True, "cmd": cmd}
         args.out.write_text(json.dumps(book, ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"  -> {args.out}")

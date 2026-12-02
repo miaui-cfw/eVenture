@@ -1,6 +1,6 @@
 # eVenture - Gamebooks for low end devices
 
-Tools to make **gamebooks** ("choose your own adventure" books) for **MiaReader**, the e-book
+Tools to make **gamebooks** ("choose your own adventure" books) for **NekoReader**, the e-book
 reader of the Anbernic RG35XX. A gamebook is a `.cyoa` file: plain JSON with one node per page,
 its choices, its pictures as small vector drawings, and its endings.
 
@@ -44,7 +44,7 @@ without uploading them.
 
 | Tool | What it is for |
 |---|---|
-| [eVenture Studio](#eventure-studio--the-creator) | Write, edit and test a book, with MiaReader's own page view (desktop app and web page) |
+| [eVenture Studio](#eventure-studio--the-creator) | Write, edit and test a book, with NekoReader's own page view (desktop app and web page) |
 | [Web reader](#the-web-reader) | Play `.cyoa` books in the browser |
 | [`cyoa_converter.py`](#cyoa_converterpy--the-book-converter) | The book converter: a scanned gamebook in, a `.cyoa` out (runs the three stages below) |
 | [`split_pdf.py`](#split_pdfpy--stage-1-single-pages) | Stage 1: split a double-page scan into single pages |
@@ -57,8 +57,8 @@ without uploading them.
 The project has two halves:
 
 - **C, one code base for Windows, Linux, macOS and the [browser](https://miaui-cfw.github.io/eVenture/)**: eVenture Studio and the web
-  reader. Both draw every page with **MiaReader's own C code** (its loader and renderer, from the
-  MiaReader submodule), so what you see is what the console shows, on every platform.
+  reader. Both draw every page with **NekoReader's own C code** (its loader and renderer, from the
+  NekoReader submodule), so what you see is what the console shows, on every platform.
 - **Python, the converter only**: OCR, the language model and the scan tools, which need a GPU
   and a heavy environment and stay on the desktop.
 
@@ -110,7 +110,7 @@ by one, with pictures, and builds a lantern for an item screen (English only).
 ## The `.cyoa` format
 
 A gamebook is one JSON file (or a ZIP with its pictures): one node per page, its choices, its pictures as small vector drawings, its endings and events, special pages and items.
-**[FORMAT.md](FORMAT.md) is the specification**, version 1. eVenture defines the format; MiaReader
+**[FORMAT.md](FORMAT.md) is the specification**, version 1. eVenture defines the format; NekoReader
 and the web reader read it. In short:
 
 ```json
@@ -142,7 +142,7 @@ eventure-studio ["My Book.cyoa"]
 It opens a book (or drop one on the window), or the empty workspace: then **File › New Book…**
 or **File › Open…**. The window has three parts:
 
-- **The console** (top left): the page exactly as MiaReader shows it, at 640 × 480, with its
+- **The console** (top left): the page exactly as NekoReader shows it, at 640 × 480, with its
   themes, fonts, text sizes and line spacing (**Options**). Click it and play with the keyboard:
   arrows = D-pad, X = A, Z = B, S = X, A = Y, Enter = START. Below it are the status line (page,
   items, unlocked pages, the run's decisions and score) and the *trail* of the nodes you went
@@ -179,7 +179,7 @@ On the web, *Open…* picks a book from your computer (pick its pictures with it
 folder on the page), and *Save* downloads the book.
 
 The console plays the sounds the console plays (another choice, the event screens), with
-MiaReader's own synthesizer; **Options › Sound** turns them off.
+NekoReader's own synthesizer; **Options › Sound** turns them off.
 
 ### Art Studio
 
@@ -196,7 +196,7 @@ darkens the greys, *Blur* smooths the shading, *Bytes* is the size budget.
 - **Use in node N** puts the drawing into the node with the settings it was made with: opening
   it again restores the crop and the sliders. An event node that has a drawing offers **Add**
   (one of its drawings is shown at random) or **Replace**.
-- **Save victory / Save death (.h + .json)** exports a 240×160 drawing for MiaReader's own
+- **Save victory / Save death (.h + .json)** exports a 240×160 drawing for NekoReader's own
   built-in screens (`src/event_art.h`).
 
 Its tracer (`studio/tracer.c`) is `art_convert.py`'s, step for step: given the same picture, the
@@ -214,10 +214,11 @@ A page that plays `.cyoa` books, with the same reader core as Studio.
   choice (the console's X / Y). A click on a choice takes it, the left third of the screen pages
   back and the rest pages on; the wheel scrolls. A gamepad works as the console's buttons (A is
   the right face button).
-- **Settings:** theme, font, text size, line spacing and Pictures Paper are MiaReader's; the
+- **Settings:** theme, font, text size, line spacing and Pictures Paper are NekoReader's; the
   language switches the page and the reader's own labels ("Start again", the event screens).
 - **Saves** are the console's `Saves/CYOA/<book>.sav` text, one per book, kept in the browser:
-  open the book again and it continues.
+  open the book again and it continues. They are signed as on the console (a last `check=` line);
+  one edited by hand is ignored.
 - The screen is scaled by whole numbers (2x, 3x...) when the window is large enough.
 
 Not there yet: the event sounds, L1 / R1, and loading or exporting a console save.
@@ -319,7 +320,7 @@ side by side.
 - **`cyoa_format.py`** knows the format's version and its feature tags. `stamp(book, generator)`
   brings `format_version`, `generator` and `requires` up to date; the Python tools that write a
   book call it (Studio has the same in `studio/book.c`). A new feature means a new tag in
-  [FORMAT.md](FORMAT.md), here, in `studio/book.c` and in MiaReader's `CYOA_FEATURES`.
+  [FORMAT.md](FORMAT.md), here, in `studio/book.c` and in NekoReader's `CYOA_FEATURES`.
 - **`tool_i18n.py`** holds the interface language. Each tool writes its strings in English and
   keeps a Spanish table (`_ES`); `tr("Open…")` returns the text in the language chosen.
 
@@ -329,15 +330,15 @@ Both use the standard library only, so the converter's environment can use them 
 
 ## Building
 
-The C side builds with CMake. Clone with the submodules (MiaReader and cimgui, with Dear ImGui):
+The C side builds with CMake. Clone with the submodules (NekoReader and cimgui, with Dear ImGui):
 
 ```sh
 git clone --recursive <this repository>
 # or, in a clone: git submodule update --init --recursive
 ```
 
-When a MiaReader working copy sits next to this folder (`../MiaReader`), the build uses it
-instead of the submodule, so changes to MiaReader show up at once (`-DMIAREADER_DIR=...` picks
+When a NekoReader working copy sits next to this folder (`../NekoReader`), the build uses it
+instead of the submodule, so changes to NekoReader show up at once (`-DNEKOREADER_DIR=...` picks
 another one).
 
 **Desktop** (eVenture Studio): a C/C++ compiler, CMake, pkg-config, SDL2, SDL2_image, FreeType and
@@ -369,22 +370,22 @@ uses `~/.cache/emscripten` instead, copied once from the system one (about 1.6 G
 
 | Path | Holds |
 |---|---|
-| `core/` | The reader core: `reader.c` (main.c's gamebook reader), `shim/` (the few SDL2 / SDL_ttf / SDL_image calls MiaReader's renderer makes, on FreeType, glyphs placed exactly as SDL_ttf places them), the picture decoders (`picture_sdl.c`: SDL2_image; `picture_web.c`: the browser) |
+| `core/` | The reader core: `reader.c` (main.c's gamebook reader), `shim/` (the few SDL2 / SDL_ttf / SDL_image calls NekoReader's renderer makes, on FreeType, glyphs placed exactly as SDL_ttf places them), the picture decoders (`picture_sdl.c`: SDL2_image; `picture_web.c`: the browser) |
 | `studio/` | eVenture Studio: `main.c` (window, ImGui), `ui.c` (the window, the book operations), `editor.c`, `map.c`, `addpic.c` (adding pictures, sounds), `artstudio.c` + `tracer.c` (Art Studio), `picture.c` (decoding, PNG), `book.c` (the book file, saving, ZIP), `jdoc.c` (editable JSON), `platform.c` (files, settings, dialogs, clipboard), `i18n.c` |
 | `web/` | The web reader page (`index.html`, `app.js`, `style.css`), `pictures.js` (the browser's decoder, shared), `studio/` (Studio's page) |
-| `cmake/` | Building MiaReader's fonts and themes into the programs; the examples' index |
+| `cmake/` | Building NekoReader's fonts and themes into the programs; the examples' index |
 | `packaging/` | What goes with the desktop packages |
 | `tests/` | The checks above |
-| `third_party/` | The submodules: MiaReader, cimgui (Dear ImGui) |
+| `third_party/` | The submodules: NekoReader, cimgui (Dear ImGui) |
 
 ## Folders
 
 | Folder | Holds |
 |---|---|
 | `examples/` | *The House on Hollow Lane* and *La casa de la colina*, the books of the tutorial (English, Spanish) |
-| `assets/` | Source pictures of MiaReader's built-in death and victory screens |
+| `assets/` | Source pictures of NekoReader's built-in death and victory screens |
 | `docs/images/` | Screenshots for the documentation |
 | `books_raw/` | Your books and scans (not in the repository) |
 | `cyoa_env/` | The converter's Python environment (not in the repository) |
 
-`example.cyoa` is a three-node book used by MiaReader's loader tests.
+`example.cyoa` is a three-node book used by NekoReader's loader tests.

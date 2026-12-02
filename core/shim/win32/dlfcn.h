@@ -1,6 +1,6 @@
 /**
  * @file dlfcn.h
- * @brief Windows stand-in for the POSIX <dlfcn.h> that MiaReader's comic.c includes.
+ * @brief Windows stand-in for the POSIX <dlfcn.h> that NekoReader's comic.c includes.
  *
  * comic.c loads the console's libwebp.so at run time. On Windows there is no such library:
  * dlopen() always fails, so comic.c's WebP path returns 0 and SDL2_image decodes the page.

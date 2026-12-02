@@ -1,6 +1,6 @@
 /**
  * @file SDL.h
- * @brief The few SDL2 types and calls MiaReader's renderer.c and comic.c use. The reader core
+ * @brief The few SDL2 types and calls NekoReader's renderer.c and comic.c use. The reader core
  *        is built against these instead of SDL2 on every platform, so pages come out the same
  *        everywhere (the implementation is sdl_shim.c). The functions are renamed (mws_*) so a
  *        program that also links the real SDL2 (eVenture Studio) has no clashing symbols.

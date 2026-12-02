@@ -1,6 +1,6 @@
 /**
  * @file tracer.h
- * @brief A picture into an eVenture vector drawing (MiaReader vecart.h), the same steps as
+ * @brief A picture into an eVenture vector drawing (NekoReader vecart.h), the same steps as
  *        art_convert.py (the converter's tracer): a crop reduced to the canvas, its greys in four
  *        tones (paper, 25 % dots, 50 % checker, ink), each tone traced along exact pixel edges
  *        into one even-odd polygon, simplified until the command string fits a byte budget.

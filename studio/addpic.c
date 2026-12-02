@@ -3,7 +3,7 @@
  * @brief Pictures added to a book (cyoa_creator.py _add_picture / PlaceDialog / _remove_picture /
  *        _edit_art): from a file, the clipboard or a drop; where it goes (the node's own page, or
  *        a plate: a node of its own placed with <img:N>, on a full page or inside the text);
- *        then Art Studio. Also the sounds of the console (MiaReader's sound.c).
+ *        then Art Studio. Also the sounds of the console (NekoReader's sound.c).
  */
 #include "app.h"
 

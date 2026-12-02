@@ -518,10 +518,10 @@ void artstudio_draw(void) {
         if (igButton(i ? tr("Save death (.h + .json)") : tr("Save victory (.h + .json)"), v2(0, 0)) && as.cmd) {
             char name[200];
             snprintf(name, sizeof(name), "%s-%s.h", outcomes[i], as.node);
-            plat_save_dialog(tr("Built-in event picture for MiaReader"), name, "C header", "*.h", export_saved, (void *)outcomes[i]);
+            plat_save_dialog(tr("Built-in event picture for NekoReader"), name, "C header", "*.h", export_saved, (void *)outcomes[i]);
         }
         if (igIsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
-            igSetTooltip("%s", event_canvas ? tr("For MiaReader's own death / victory screens: paste the .h block into src/event_art.h")
+            igSetTooltip("%s", event_canvas ? tr("For NekoReader's own death / victory screens: paste the .h block into src/event_art.h")
                                             : tr("Event drawings are 240×160: pick that canvas."));
     }
     igEndDisabled();

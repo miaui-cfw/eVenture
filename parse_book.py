@@ -125,8 +125,8 @@ _ES: dict[str, str] = {  # interface messages: English -> Spanish (tool_i18n; th
         '\nLibro escrito: {path} ({pages} páginas, {pictures} ilustraciones en {folder}/)',
     'Next step: open it in the creator and turn the pictures (in yellow) into vectors with Art Studio.':
         'Siguiente paso: ábrelo en el creador y pasa las ilustraciones (en amarillo) a vectorial con Art Studio.',
-    'Turns an OCR gamebook (Marker Markdown + PDF) into a .cyoa book for MiaReader.':
-        'Convierte un librojuego OCR (Marker Markdown + PDF) en un libro .cyoa para MiaReader.',
+    'Turns an OCR gamebook (Marker Markdown + PDF) into a .cyoa book for NekoReader.':
+        'Convierte un librojuego OCR (Marker Markdown + PDF) en un libro .cyoa para NekoReader.',
     'Markdown file made by Marker':
         'Archivo .md generado por marker',
     'Output .cyoa file':
@@ -1448,7 +1448,7 @@ SPECIAL_LABELS = {
 
 def is_special(node: dict) -> bool:
     """
-    @brief A special page (introduction, glossary, map...): read from MiaReader's contents at
+    @brief A special page (introduction, glossary, map...): read from NekoReader's contents at
            any time, outside the story graph.
     @param node A book node.
     @return True for "type": "special".
@@ -1494,7 +1494,7 @@ def adopt_current_format(book: dict) -> None:
     @brief Bring a book to the current format: the top-level "intro" and "glossary" texts
            become special pages (the introduction first, as the start node, with a choice
            into the story; the glossary last), and endings' "ending" becomes "event" (the
-           death / victory screen MiaReader shows after the page). A current book is left as it is.
+           death / victory screen NekoReader shows after the page). A current book is left as it is.
     @param book The book, modified in place.
     """
     for node in book["nodes"].values():
@@ -2084,7 +2084,7 @@ def run_pipeline(
 def main() -> None:
     """@brief Command line (also what gui.py runs, in cyoa_env, for every step)."""
     parser = argparse.ArgumentParser(
-        description=tr("Turns an OCR gamebook (Marker Markdown + PDF) into a .cyoa book for MiaReader.")
+        description=tr("Turns an OCR gamebook (Marker Markdown + PDF) into a .cyoa book for NekoReader.")
     )
     parser.add_argument("-i", "--input-md", type=Path, help=tr("Markdown file made by Marker"))
     parser.add_argument("-o", "--output", type=Path, help=tr("Output .cyoa file"))

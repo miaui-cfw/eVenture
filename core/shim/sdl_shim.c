@@ -1,6 +1,6 @@
 /**
  * @file sdl_shim.c
- * @brief SDL2 / SDL_ttf / SDL_image stand-ins for MiaReader's renderer (renderer.c, comic.c) in
+ * @brief SDL2 / SDL_ttf / SDL_image stand-ins for NekoReader's renderer (renderer.c, comic.c) in
  *        the reader core: surfaces, FreeType glyphs placed the way SDL_ttf 2.24 places them,
  *        fonts from memory, and pictures decoded by the program (mw_picture_decode()).
  *

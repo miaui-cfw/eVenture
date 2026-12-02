@@ -4,7 +4,7 @@
  *        drawing. The picture with a crop box on the left, the drawing in a reading theme's
  *        colours on the right (at 2x, as the console shows it), canvas and sliders below; the
  *        drawing goes into the node with the settings it was made with ("studio"), so it opens
- *        again just so. It can also export a death / victory picture for MiaReader's built-in
+ *        again just so. It can also export a death / victory picture for NekoReader's built-in
  *        event screens (src/event_art.h).
  */
 #ifndef STUDIO_ARTSTUDIO_H

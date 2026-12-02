@@ -304,7 +304,7 @@ static size_t utf8_len(const char *s) {
     return n;
 }
 
-/** @brief Is the event a built-in item event, "give" or "take" (MiaReader book_event_item_kind())? */
+/** @brief Is the event a built-in item event, "give" or "take" (NekoReader book_event_item_kind())? */
 static int item_event(const char *event) { return !strcmp(event, "give") || !strcmp(event, "take"); }
 
 /** @brief Is an item given by some page (event "give") or by the one being edited? */
@@ -764,7 +764,7 @@ void editor_draw(void) {
         }
     }
 
-    /* what the node is: a page of the story, a special page, or an event (MiaReader book_loader.h) */
+    /* what the node is: a page of the story, a special page, or an event (NekoReader book_loader.h) */
     static const char *const kinds[3] = { "Story page", "Special page", "Event" };
     for (int k = 0; k < 3; k++) {
         if (k) igSameLine(0, 12);
@@ -940,7 +940,7 @@ void editor_draw(void) {
         choices_table(igGetContentRegionAvail().y * 0.28f > 110 ? igGetContentRegionAvail().y * 0.28f : 110);
     }
 
-    igTextUnformatted(tr("Vector drawing (art.cmd, see MiaReader/src/vecart.h):"), NULL);
+    igTextUnformatted(tr("Vector drawing (art.cmd, see NekoReader/src/vecart.h):"), NULL);
     if (app.mono) igPushFont(app.mono, 0);
     if (input_multiline("##art", &e->art, -1, igGetTextLineHeight() * 3, ImGuiInputTextFlags_WordWrap)) changed();
     if (app.mono) igPopFont();

@@ -48,11 +48,11 @@ Pulsa OK y elige dónde guardarlo, por ejemplo `books_raw/La casa de la colina.c
 página web el libro se guarda en el navegador mientras trabajas, y cada vez que guardas se
 descarga). El libro se abre en su único nodo, `intro`.
 
-La ventana tiene la **consola** a la izquierda: la página exactamente como la muestra MiaReader.
+La ventana tiene la **consola** a la izquierda: la página exactamente como la muestra NekoReader.
 Debajo están el recorrido y el **árbol de decisiones**. A la derecha está el **editor del nodo**.
 Todo lo que escribes en el editor aparece al momento en la consola.
 
-La consola tiene su propio idioma, el de MiaReader en la consola: **Opciones › Idioma de la
+La consola tiene su propio idioma, el de NekoReader en la consola: **Opciones › Idioma de la
 consola** pone en castellano sus textos («Volver a empezar», «¡Victoria!», «Has muerto»).
 
 ## 2. La introducción
@@ -94,6 +94,9 @@ consola. La introducción ya tiene su opción **Empezar**.
 Todos los nodos nuevos se crean así. El creador propone el siguiente número de página libre, y si
 dejas vacío el texto de la opción escribe «Continuar...».
 
+<img width="567" height="178" alt="imagen" src="https://github.com/user-attachments/assets/c4f23d18-dd67-407e-a2ed-fcac1864e47a" />
+
+
 ## 4. Bifurcación: la puerta principal y el jardín
 
 La página 1 tiene dos opciones. Haz clic derecho en **1** en el árbol y crea dos nodos
@@ -106,6 +109,8 @@ enlazados, uno detrás de otro:
 
 Tras cada uno, el nodo nuevo se abre en el editor. Vuelve a hacer clic derecho en **1** para el
 segundo.
+
+<img width="1280" height="516" alt="imagen" src="https://github.com/user-attachments/assets/706e92ab-885a-4cdc-944a-d6e33d892ef1" />
 
 ## 5. El vestíbulo: dos caminos hacia abajo y uno hacia arriba
 
@@ -136,6 +141,8 @@ tabla de Opciones y escribe en las celdas de la fila nueva:
 - **Destino:** `2`
 
 Un destino que no existe se pone en rojo, con un aviso bajo el editor.
+
+<img width="746" height="251" alt="imagen" src="https://github.com/user-attachments/assets/6bf362eb-b169-4e3b-ace9-b3ea2aa38843" />
 
 ## 7. Objetos: la linterna
 
@@ -202,7 +209,7 @@ Abre **9** y añade su camino de vuelta: `Volver al rellano`, destino `5`.
 
 ## 10. Los finales
 
-Una página sin opciones es un final; MiaReader ofrece ahí «Volver a empezar». Para que salga la
+Una página sin opciones es un final; NekoReader ofrece ahí «Volver a empezar». Para que salga la
 pantalla de muerte o de victoria, pon el **Evento** de la página:
 
 - **6** y **7**: Evento `death`
@@ -292,7 +299,7 @@ En el editor:
 - escribe `9` en **Desbloqueada por**.
 
 El diario no aparece en el índice hasta que el lector llega al dormitorio. Una página especial no
-necesita opciones: MiaReader añade «Volver a la historia» por sí solo.
+necesita opciones: NekoReader añade «Volver a la historia» por sí solo.
 
 ## 14. Juégalo
 
@@ -364,7 +371,7 @@ sesión un `.bak` de la versión anterior. Las imágenes que has añadido se esc
 `La casa de Hollow Lane_img/` junto al libro. En la página web, guardar descarga el libro.
 
 Para leerlo en la consola, copia el archivo `.cyoa` a `Media/Books/` en la tarjeta SD y ábrelo
-desde la pestaña **eVenture** de MiaReader.
+desde la pestaña **eVenture** de NekoReader.
 
 ## Y después
 

@@ -52,7 +52,7 @@ Press OK and choose where to save it, for example `books_raw/The House on Hollow
 the web page the book is kept in the browser while you work, and every save downloads it). The
 book opens on its only node, `intro`.
 
-The window has the **console** on the left: the page exactly as MiaReader shows it. Under it
+The window has the **console** on the left: the page exactly as NekoReader shows it. Under it
 are the trail and the **decision map**. On the right is the **node editor**. Everything you type
 in the editor shows on the console at once.
 
@@ -206,7 +206,7 @@ Open **9** and add its way back: `Back to the landing`, target `5`.
 
 ## 10. The endings
 
-A page with no choices is an ending; MiaReader offers "Start again" there. To get the death or
+A page with no choices is an ending; NekoReader offers "Start again" there. To get the death or
 victory screen, set the page's **Event**:
 
 - **6** and **7**: Event `death`
@@ -251,7 +251,7 @@ Now every page whose Event is `victory` (page 8) ends on this screen.
 - **A new screen of your own:** give the event another name, for example `drowned`, set its
   **Outcome** to *death* (so it counts as a death ending), and type `drowned` as the **Event**
   of page 6. Each ending can have its own screen this way.
-- Art Studio's **Save victory / Save death (.h + .json)** is for MiaReader's own built-in
+- Art Studio's **Save victory / Save death (.h + .json)** is for NekoReader's own built-in
   screens (they live in its source code); a book doesn't need it.
 
 ## 12. A sound for it
@@ -290,7 +290,7 @@ In the editor:
 - type `9` in **Unlocked by**.
 
 The diary doesn't show in the contents until the reader has reached the bedroom. A special page
-needs no choices: MiaReader adds "Back to the story" by itself.
+needs no choices: NekoReader adds "Back to the story" by itself.
 
 ## 14. Play it
 
@@ -359,7 +359,7 @@ previous version once per session. Pictures you added are written now, into
 `The House on Hollow Lane_img/` next to the book. On the web page, saving downloads the book.
 
 To read it on the console, copy the `.cyoa` file to `Media/Books/` on the SD card and open it
-from the **eVenture** tab of MiaReader.
+from the **eVenture** tab of NekoReader.
 
 ## Where next
 

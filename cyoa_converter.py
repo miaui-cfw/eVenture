@@ -2,7 +2,7 @@
 """
 @file gui.py
 @brief eVenture converter: a scanned gamebook PDF -> single pages -> Marker OCR -> a .cyoa
-       book for MiaReader (the same shape as the hand-repaired "Retorno a Brookmere":
+       book for NekoReader (the same shape as the hand-repaired "Retorno a Brookmere":
        intro page, cleaned text, short choice labels, death / victory endings, picture
        pages with captions, plates placed with <img:N>, glossary).
 

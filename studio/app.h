@@ -84,7 +84,7 @@ typedef struct {
     char     menu_node[96];   /**< Right click: the node under the pointer ("" = empty map). */
 } Map;
 
-/** The book view's settings (MiaReader's Options menu). */
+/** The book view's settings (NekoReader's Options menu). */
 typedef struct {
     char theme[48];
     char font[64];

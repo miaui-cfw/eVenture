@@ -1,7 +1,7 @@
 /**
  * @file picture_sdl.c
  * @brief mw_picture_decode() for the desktop builds of eVenture Studio: picture bytes to RGBA
- *        with SDL2_image (the decoder MiaReader uses on the console), at once.
+ *        with SDL2_image (the decoder NekoReader uses on the console), at once.
  */
 #include "reader.h"
 

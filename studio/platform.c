@@ -3,7 +3,7 @@
  * @brief eVenture Studio's system layer (platform.h) for Linux, macOS, Windows and the web.
  *
  * Paths are UTF-8 everywhere; on Windows the program's manifest sets the UTF-8 code page, so
- * the C library (and MiaReader's loader) open them as they are.
+ * the C library (and NekoReader's loader) open them as they are.
  */
 #include "platform.h"
 

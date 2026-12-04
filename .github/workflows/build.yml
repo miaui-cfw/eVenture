@@ -141,6 +141,7 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           path: dist
+          pattern: eventure-studio-*   # the three desktop packages, not the Pages site (artifact.tar)
           merge-multiple: true
       - uses: softprops/action-gh-release@v3
         with:
